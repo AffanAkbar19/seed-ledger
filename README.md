@@ -12,7 +12,6 @@
 | **Affan Akbar** | `592135` | Custom MASH-32 hash, Toy RSA signatures, Merkle root (`crypto.h/.cpp`), Genesis block |
 | **Muhammad Yahya Shahzad** | `604750` | Mining, harvest time-lock twist, chain verifier, tamper demo (`chain.h/.cpp`), persistence |
 
-> **Git Repository Link:** `https://github.com/<your-username>/the-seed-ledger` *(Replace with your team's live GitHub URL after pushing using the Git guide below.)*
 
 ---
 

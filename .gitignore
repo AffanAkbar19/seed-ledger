@@ -1,0 +1,13 @@
+# Compiled binaries
+*.exe
+*.out
+*.o
+seed_ledger
+
+# Saved runtime ledgers (optional: remove line if committing a sample ledger)
+tampered_*.txt
+
+# OS / IDE clutter
+.DS_Store
+Thumbs.db
+*.log

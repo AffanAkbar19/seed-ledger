@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CS-110 Phase II Project Report — The Seed Ledger</title>
+<style>
+  @page {
+    size: A4;
+    margin: 16mm 16mm 18mm 16mm;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: #1f2933;
+    font-size: 10.2pt;
+    line-height: 1.48;
+    margin: 0;
+    padding: 0;
+  }
+  .cover {
+    background: linear-gradient(135deg, #163a2c 0%, #235340 100%);
+    color: #f8f6ef;
+    padding: 26px 28px;
+    border-radius: 10px;
+    border-bottom: 6px solid #e9a84c;
+    margin-bottom: 18px;
+  }
+  .cover .badge {
+    display: inline-block;
+    background: #e9a84c;
+    color: #163a2c;
+    font-weight: 700;
+    font-size: 8.5pt;
+    letter-spacing: 0.7px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .cover h1 {
+    margin: 4px 0 4px 0;
+    font-size: 24pt;
+    color: #f6c478;
+    letter-spacing: -0.3px;
+  }
+  .cover .subtitle {
+    margin: 0 0 12px 0;
+    font-size: 11pt;
+    color: #e2ece7;
+  }
+  .cover .meta {
+    font-size: 9.2pt;
+    color: #d6e4dd;
+    border-top: 1px solid rgba(255,255,255,0.2);
+    padding-top: 10px;
+  }
+  h2 {
+    color: #163a2c;
+    font-size: 13.5pt;
+    border-bottom: 2px solid #e9a84c;
+    padding-bottom: 4px;
+    margin: 18px 0 10px 0;
+    page-break-after: avoid;
+  }
+  h3 {
+    color: #235340;
+    font-size: 11pt;
+    margin: 12px 0 6px 0;
+    page-break-after: avoid;
+  }
+  p { margin: 6px 0; }
+  ul, ol { margin: 6px 0 8px 0; padding-left: 20px; }
+  li { margin-bottom: 4px; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 8px 0 12px 0;
+    font-size: 9.2pt;
+  }
+  th {
+    background: #163a2c;
+    color: #f8f6ef;
+    text-align: left;
+    padding: 6px 8px;
+    font-weight: 600;
+  }
+  td {
+    border: 1px solid #d5ddd9;
+    padding: 5.5px 8px;
+    vertical-align: top;
+  }
+  tr:nth-child(even) td { background: #f6f8f7; }
+  code {
+    font-family: Consolas, "Courier New", monospace;
+    background: #eef3f0;
+    color: #163a2c;
+    padding: 1px 4px;
+    border-radius: 3px;
+    font-size: 9pt;
+  }
+  pre {
+    background: #151c20;
+    color: #e2e8f0;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 8.6pt;
+    padding: 10px 12px;
+    border-radius: 6px;
+    border-left: 4px solid #e9a84c;
+    overflow-x: auto;
+    margin: 8px 0 10px 0;
+  }
+  .callout {
+    background: #fdf7ea;
+    border-left: 4px solid #e9a84c;
+    padding: 9px 12px;
+    border-radius: 4px;
+    margin: 10px 0;
+    font-size: 9.5pt;
+  }
+  .figure-box {
+    border: 1px solid #d5ddd9;
+    border-radius: 8px;
+    padding: 10px;
+    background: #ffffff;
+    margin: 10px 0 14px 0;
+    page-break-inside: avoid;
+  }
+  .figure-box img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 5px;
+    margin-top: 6px;
+  }
+  .figure-caption {
+    font-size: 9.3pt;
+    color: #163a2c;
+    font-weight: 700;
+    margin-bottom: 3px;
+  }
+  .figure-desc {
+    font-size: 8.9pt;
+    color: #475569;
+    margin: 0 0 6px 0;
+  }
+  .diagram-wrap {
+    border: 1px solid #d5ddd9;
+    border-radius: 8px;
+    padding: 12px;
+    background: #fbfcf9;
+    margin: 10px 0 14px 0;
+    page-break-inside: avoid;
+    text-align: center;
+  }
+  .page-break { page-break-before: always; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="badge">NUST SEECS · CS-110 Fundamentals of Computer Programming · Phase II</div>
+  <h1>The Seed Ledger</h1>
+  <div class="subtitle">A Procedural C++ Heirloom Seed Blockchain Simulator with Time-Locked Harvest Cycles</div>
+  <div class="meta">
+    <strong>Institution:</strong> National University of Sciences &amp; Technology (NUST), School of Electrical Engineering &amp; Computer Science (SEECS)<br>
+    <strong>Team Members:</strong> Syed Muhammad Aliyan Ali (585981) · Affan Akbar (592135) · Muhammad Yahya Shahzad (604750)<br>
+    <strong>Genesis Motto:</strong> <em>"Nothing grows from a copied seed; everything grows from a kept one."</em>
+  </div>
+</div>
+
+<h2>1. Chain Identity &amp; Rationale</h2>
+<p>Our team designed a unique four-part <strong>Chain Identity</strong> in Phase I and implemented every component faithfully in procedural C++ (strictly using <code>struct</code>s, arrays, pointers, and zero external libraries or classes).</p>
+
+<table>
+  <thead>
+    <tr><th style="width:20%;">Identity Part</th><th style="width:24%;">Our Choice</th><th>Design Rationale</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Theme</strong></td>
+      <td><strong>The Seed Ledger</strong></td>
+      <td>Heirloom seed varieties pass from farmer to farmer across seasons; without an immutable ledger, provenance is easily lost. Recording every trade (sender, receiver, seed variety, packet count, timestamp, and harvest lock) on a linked blockchain allows any participant to verify a seed's history without trusting a central authority.</td>
+    </tr>
+    <tr>
+      <td><strong>Custom Hash</strong></td>
+      <td><strong>MASH-32</strong> (32-bit hex)</td>
+      <td>Written completely from scratch (no <code>std::hash</code> or OpenSSL). Mixes our three team CMS IDs (<code>585981</code>, <code>592135</code>, <code>604750</code>) into the seed, every character round, and three final avalanche rounds. Produces an 8-character hex code where a 1-character change flips ~45–50% of all 32 bits.</td>
+    </tr>
+    <tr>
+      <td><strong>Genesis Block</strong></td>
+      <td>Block 0 Identity Anchor</td>
+      <td>Stores <code>previousHash = "NONE"</code> and embeds team name, all three member names, and quote: <em>"Nothing grows from a copied seed; everything grows from a kept one."</em> Because <code>genesisData</code> is hashed into Block 0's hash, altering even one letter invalidates the entire chain.</td>
+    </tr>
+    <tr>
+      <td><strong>Rule Twist</strong></td>
+      <td><strong>Time-Locked Until Harvest</strong></td>
+      <td>Seeds cannot move before their harvest cycle. Every transaction carries an <code>unlockBlock</code> height. Even when a locked trade pays a higher fee, the miner holds it in the Mempool until <code>block.index &gt;= tx.unlockBlock</code>, and the chain verifier rejects any prematurely confirmed trade.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>2. Data Structures &amp; Memory Management</h2>
+<p>All data structures live in <code>types.h</code> as plain C++ <code>struct</code>s (no classes, no STL containers). Blocks are allocated dynamically on the heap via <code>new Block</code> and linked via <code>Block* next</code> pointers. Before program exit (Option 0) and before loading any file (Option 9), <code>freeBlockchain()</code> walks the linked list and calls <code>delete</code> on every node to prevent memory leaks.</p>
+
+<table>
+  <thead>
+    <tr><th style="width:16%;">Struct</th><th style="width:42%;">Fields</th><th>Role in Simulator</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>Wallet</code></td>
+      <td><code>ownerName</code>, <code>address</code>, <code>publicKey</code>, <code>privateKey</code>, <code>balance</code></td>
+      <td>Farmer account with Mini-RSA keys and derived <code>SEED-&lt;hash&gt;</code> address. Starts at 0 seeds; funded by mining rewards and incoming trades.</td>
+    </tr>
+    <tr>
+      <td><code>Transaction</code></td>
+      <td><code>id</code>, <code>sender</code>, <code>receiver</code>, <code>seedType</code>, <code>amount</code>, <code>fee</code>, <code>timestamp</code>, <code>unlockBlock</code>, <code>signature</code>, <code>status</code></td>
+      <td>Single heirloom seed transfer or <code>COINBASE</code> reward. Includes <code>unlockBlock</code> for the harvest time-lock twist.</td>
+    </tr>
+    <tr>
+      <td><code>Block</code></td>
+      <td><code>index</code>, <code>timestamp</code>, <code>previousHash</code>, <code>merkleRoot</code>, <code>nonce</code>, <code>difficulty</code>, <code>genesisData</code>, <code>transactions[10]</code>, <code>txCount</code>, <code>hash</code>, <code>Block* next</code></td>
+      <td>Dynamically allocated linked-list node storing up to 10 transactions and pointing to the next block.</td>
+    </tr>
+    <tr>
+      <td><code>Mempool</code></td>
+      <td><code>transactions[50]</code>, <code>count</code></td>
+      <td>Fixed-size array storing validated, signed pending trades waiting for harvest &amp; mining.</td>
+    </tr>
+    <tr>
+      <td><code>Blockchain</code></td>
+      <td><code>Block* genesis</code>, <code>Block* latest</code>, <code>length</code>, <code>difficulty</code>, <code>miningReward</code></td>
+      <td>Maintains head/tail pointers to the linked chain plus global parameters (<code>difficulty = 2</code>, <code>miningReward = 50</code>).</td>
+    </tr>
+    <tr>
+      <td><code>Stats</code></td>
+      <td><code>blocksMined</code>, <code>totalTransactions</code>, <code>totalMiningTime</code>, <code>totalHashAttempts</code>, <code>totalFeesCollected</code>, <code>rejectedIds[100]</code>, <code>rejectedReasons[100]</code>, <code>rejectedCount</code></td>
+      <td>Collects session metrics and rejected transaction reasons for the Summary Report.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>3. Modular Architecture &amp; Function List</h2>
+<table>
+  <thead>
+    <tr><th style="width:20%;">Module</th><th style="width:32%;">Key Functions</th><th>Responsibilities</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>crypto.h</code><br><code>crypto.cpp</code></td>
+      <td><code>mash32Number</code>, <code>mash32</code>, <code>runAvalancheDemo</code>, <code>modPow</code>, <code>generateKeyPair</code>, <code>deriveAddress</code>, <code>transactionDataString</code>, <code>signTransaction</code>, <code>verifyTransactionSignature</code>, <code>hashTransaction</code>, <code>calculateMerkleRoot</code>, <code>calculateBlockHash</code>, <code>meetsDifficulty</code></td>
+      <td>Custom CMS-seeded MASH-32 hash, avalanche bit-flip demo, Mini-RSA signing/verification (<code>n = 64507</code>, <code>phi = 64000</code>), pairwise array Merkle root (duplicates last hash on odd counts), and PoW difficulty checking.</td>
+    </tr>
+    <tr>
+      <td><code>chain.h</code><br><code>chain.cpp</code></td>
+      <td><code>initBlockchain</code>, <code>freeBlockchain</code>, <code>createWallet</code>, <code>findWalletByAddress</code>, <code>findWalletByName</code>, <code>getPendingOutgoing</code>, <code>logRejectedTx</code>, <code>createTransaction</code>, <code>mineBlock</code>, <code>verifyChain</code>, <code>getBlockByIndex</code>, <code>runTamperDemo</code></td>
+      <td>Genesis mining, wallet management, double-spend-aware transaction validation, highest-fee-first mining with harvest time-lock enforcement, full pointer-based chain verification <code>(a)–(f)</code>, tamper demonstration menu, and heap memory deallocation.</td>
+    </tr>
+    <tr>
+      <td><code>storage.h</code><br><code>storage.cpp</code></td>
+      <td><code>saveLedger</code>, <code>loadLedger</code>, <code>showBlockList</code>, <code>showBlockDetails</code>, <code>showWallets</code>, <code>showTransactionHistory</code>, <code>showStatisticsReport</code></td>
+      <td>Human-readable <code>key=value</code> file persistence with automatic post-load verification, 4-view Chain Explorer, and final Statistics Summary Report.</td>
+    </tr>
+    <tr>
+      <td><code>main.cpp</code></td>
+      <td><code>readInt</code>, <code>readText</code>, <code>pickWalletAddress</code>, <code>runExplorerMenu</code>, <code>main</code></td>
+      <td>Interactive text menu with validated inputs (prevents stream failure loops) and numbered wallet selection.</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="page-break"></div>
+
+<h2>4. Transaction Lifecycle Flow Diagram</h2>
+<p>The diagram below traces a seed trade from farmer entry through validation, Mini-RSA signing, Mempool harvest locking, Proof-of-Work mining, and full pointer-based verification.</p>
+
+<div class="diagram-wrap">
+  <svg viewBox="0 0 760 470" width="100%" xmlns="http://www.w3.org/2000/svg" style="font-family: Segoe UI, Arial, sans-serif;">
+    <defs>
+      <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 0 L 10 5 L 0 10 z" fill="#163a2c"/>
+      </marker>
+      <marker id="arrowRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 0 L 10 5 L 0 10 z" fill="#b91c1c"/>
+      </marker>
+      <marker id="arrowGold" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 0 L 10 5 L 0 10 z" fill="#b45309"/>
+      </marker>
+    </defs>
+
+    <!-- Row 1: Create -> Validate -> Reject -->
+    <rect x="20" y="18" width="210" height="58" rx="8" fill="#163a2c" stroke="#e9a84c" stroke-width="2"/>
+    <text x="125" y="40" text-anchor="middle" fill="#f6c478" font-size="11" font-weight="700">1. Create Seed Trade</text>
+    <text x="125" y="56" text-anchor="middle" fill="#eef3f0" font-size="9">Sender, Receiver, Seed, Amt, Fee,</text>
+    <text x="125" y="68" text-anchor="middle" fill="#eef3f0" font-size="9">Harvest Unlock Block</text>
+
+    <line x1="230" y1="47" x2="268" y2="47" stroke="#163a2c" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <rect x="270" y="14" width="230" height="66" rx="8" fill="#fdf7ea" stroke="#e9a84c" stroke-width="2"/>
+    <text x="385" y="34" text-anchor="middle" fill="#163a2c" font-size="11" font-weight="700">2. Validate Rules</text>
+    <text x="385" y="49" text-anchor="middle" fill="#334155" font-size="9">Amt &gt; 0, Fee &gt;= 0, Wallets Exist,</text>
+    <text x="385" y="62" text-anchor="middle" fill="#334155" font-size="9">No Self-Transfer, Available Bal &gt;= Amt+Fee</text>
+
+    <line x1="500" y1="47" x2="553" y2="47" stroke="#b91c1c" stroke-width="2" marker-end="url(#arrowRed)"/>
+    <text x="526" y="40" text-anchor="middle" fill="#b91c1c" font-size="8.5" font-weight="700">Invalid</text>
+
+    <rect x="555" y="22" width="185" height="50" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+    <text x="647" y="43" text-anchor="middle" fill="#991b1b" font-size="10.5" font-weight="700">Rejected &amp; Logged</text>
+    <text x="647" y="59" text-anchor="middle" fill="#7f1d1d" font-size="8.8">Recorded in Stats with Reason</text>
+
+    <!-- Down from Validate to Sign -->
+    <line x1="385" y1="80" x2="385" y2="113" stroke="#163a2c" stroke-width="2" marker-end="url(#arrow)"/>
+    <text x="405" y="101" fill="#15803d" font-size="8.5" font-weight="700">Valid</text>
+
+    <!-- Row 2: Sign -> Mempool -->
+    <rect x="245" y="115" width="280" height="54" rx="8" fill="#eef6f1" stroke="#163a2c" stroke-width="1.8"/>
+    <text x="385" y="136" text-anchor="middle" fill="#163a2c" font-size="11" font-weight="700">3. Sign with Sender's Private Key</text>
+    <text x="385" y="152" text-anchor="middle" fill="#334155" font-size="9">sig = modPow(MASH32(txData) % 64507, privKey, 64507)</text>
+
+    <line x1="245" y1="142" x2="212" y2="142" stroke="#163a2c" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <rect x="20" y="115" width="190" height="54" rx="8" fill="#163a2c" stroke="#163a2c" stroke-width="1.8"/>
+    <text x="115" y="137" text-anchor="middle" fill="#f6c478" font-size="11" font-weight="700">4. Queue in Mempool</text>
+    <text x="115" y="153" text-anchor="middle" fill="#eef3f0" font-size="9">Status = "pending"</text>
+
+    <!-- Down from Mempool to Harvest Check -->
+    <line x1="115" y1="169" x2="115" y2="208" stroke="#163a2c" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <!-- Row 3: Harvest Time-Lock Check (Twist) -> Highest Fee Selection -->
+    <rect x="20" y="210" width="245" height="64" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2.2"/>
+    <text x="142" y="230" text-anchor="middle" fill="#92400e" font-size="10.8" font-weight="700">5. TWIST: Harvest Time-Lock Check</text>
+    <text x="142" y="246" text-anchor="middle" fill="#78350f" font-size="9.2">Is tx.unlockBlock &lt;= nextBlockIndex ?</text>
+    <text x="142" y="261" text-anchor="middle" fill="#92400e" font-size="8.5">(If No: stays LOCKED in Mempool!)</text>
+
+    <!-- Loop back arrow for Locked -->
+    <path d="M 20 242 L 6 242 L 6 142 L 18 142" fill="none" stroke="#b45309" stroke-width="1.8" stroke-dasharray="4,2" marker-end="url(#arrowGold)"/>
+
+    <line x1="265" y1="242" x2="318" y2="242" stroke="#163a2c" stroke-width="2" marker-end="url(#arrow)"/>
+    <text x="291" y="234" text-anchor="middle" fill="#15803d" font-size="8.5" font-weight="700">Unlocked</text>
+
+    <rect x="320" y="210" width="215" height="64" rx="8" fill="#eef6f1" stroke="#163a2c" stroke-width="1.8"/>
+    <text x="427" y="231" text-anchor="middle" fill="#163a2c" font-size="10.8" font-weight="700">6. Priority Selection</text>
+    <text x="427" y="247" text-anchor="middle" fill="#334155" font-size="9">Pick Highest-Fee Unlocked Txs</text>
+    <text x="427" y="261" text-anchor="middle" fill="#334155" font-size="9">Verify Sig with Sender's Public Key</text>
+
+    <line x1="535" y1="242" x2="563" y2="242" stroke="#163a2c" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <rect x="565" y="210" width="175" height="64" rx="8" fill="#eef6f1" stroke="#163a2c" stroke-width="1.8"/>
+    <text x="652" y="231" text-anchor="middle" fill="#163a2c" font-size="10.8" font-weight="700">7. Coinbase &amp; Merkle</text>
+    <text x="652" y="247" text-anchor="middle" fill="#334155" font-size="9">Add Reward (50 + Fees)</text>
+    <text x="652" y="261" text-anchor="middle" fill="#334155" font-size="9">Build Pairwise Merkle Root</text>
+
+    <!-- Down from Coinbase/Merkle to PoW Mining -->
+    <line x1="652" y1="274" x2="652" y2="308" stroke="#163a2c" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <!-- Row 4: PoW -> Link Block -> Verified -->
+    <rect x="480" y="310" width="260" height="58" rx="8" fill="#163a2c" stroke="#e9a84c" stroke-width="2"/>
+    <text x="610" y="332" text-anchor="middle" fill="#f6c478" font-size="11" font-weight="700">8. Proof-of-Work Mining</text>
+    <text x="610" y="348" text-anchor="middle" fill="#eef3f0" font-size="9">Increment Nonce until MASH-32(block)</text>
+    <text x="610" y="361" text-anchor="middle" fill="#eef3f0" font-size="9">starts with "00" (difficulty = 2)</text>
+
+    <line x1="480" y1="339" x2="432" y2="339" stroke="#163a2c" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <rect x="195" y="310" width="235" height="58" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+    <text x="312" y="331" text-anchor="middle" fill="#14532d" font-size="11" font-weight="700">9. Link Block* &amp; Confirm</text>
+    <text x="312" y="347" text-anchor="middle" fill="#166534" font-size="9">latest-&gt;next = newBlock; Status="confirmed"</text>
+    <text x="312" y="360" text-anchor="middle" fill="#166534" font-size="9">Update Farmer Balances &amp; Stats</text>
+
+    <line x1="195" y1="339" x2="155" y2="339" stroke="#163a2c" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <rect x="20" y="310" width="133" height="58" rx="8" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/>
+    <text x="86" y="333" text-anchor="middle" fill="#0c4a6e" font-size="10.5" font-weight="700">10. Persist</text>
+    <text x="86" y="349" text-anchor="middle" fill="#075985" font-size="8.8">Save/Load to</text>
+    <text x="86" y="361" text-anchor="middle" fill="#075985" font-size="8.8">seed_ledger.txt</text>
+
+    <!-- Bottom bar: Verifier -->
+    <line x1="312" y1="368" x2="312" y2="402" stroke="#163a2c" stroke-width="2" marker-end="url(#arrow)"/>
+    <rect x="45" y="404" width="670" height="50" rx="8" fill="#f1f5f9" stroke="#163a2c" stroke-width="2"/>
+    <text x="380" y="424" text-anchor="middle" fill="#163a2c" font-size="10.8" font-weight="700">11. Full Pointer-Based Chain Verification (Checks a–f + Time-Lock)</text>
+    <text x="380" y="442" text-anchor="middle" fill="#334155" font-size="9">(a) Hash · (b) Prev-Hash Link · (c) PoW · (d) Merkle Root · (e) Signatures &amp; Harvest Lock · (f) Balances &amp; No Double-Spend</text>
+  </svg>
+</div>
+
+<h2>5. Custom Hash Function (MASH-32) Design &amp; Avalanche Results</h2>
+<p><strong>MASH-32</strong> (implemented in <code>crypto.cpp</code>) produces a deterministic 32-bit digest formatted as 8 lowercase hexadecimal characters without using any external cryptographic libraries:</p>
+<pre>unsigned int h = CMS_ALIYAN ^ (CMS_AFFAN &lt;&lt; 5) ^ (CMS_YAHYA &lt;&lt; 11); // 585981, 592135, 604750
+for (int i = 0; i &lt; (int)input.length(); i++) {
+    unsigned int ch = (unsigned char)input[i];
+    h = h ^ (ch + CMS_ALIYAN);
+    h = h * (CMS_AFFAN | 1u);       // Odd multiplier keeps all 32 bits invertible mod 2^32
+    h = (h &lt;&lt; 7) | (h &gt;&gt; 25);       // Circular rotate left 7 bits
+    h = h + CMS_YAHYA + (unsigned int)i;
+}
+for (int r = 0; r &lt; 3; r++) {       // 3 final avalanche mixing rounds
+    h = h ^ (h &gt;&gt; 16); h = h * (CMS_ALIYAN | 1u);
+    h = h ^ (h &gt;&gt; 13); h = h * (CMS_YAHYA  | 1u);
+    h = h ^ (h &gt;&gt; 16);
+}</pre>
+
+<table>
+  <thead>
+    <tr><th>Input A</th><th>MASH-32 (A)</th><th>Input B (1-Char Edit)</th><th>MASH-32 (B)</th><th>Bits Flipped</th><th>Avalanche %</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>"TRANSFER 42"</code></td><td><code>a6e43293</code></td><td><code>"TRANSFER 43"</code></td><td><code>85737c10</code></td><td><strong>15 / 32</strong></td><td><strong>46%</strong></td></tr>
+    <tr><td><code>"Heirloom Tomato"</code></td><td><code>9e854e97</code></td><td><code>"Heirloom tomato"</code></td><td><code>d207f0e3</code></td><td><strong>15 / 32</strong></td><td><strong>46%</strong></td></tr>
+    <tr><td><code>"Block 1: 50 seeds"</code></td><td><code>3f370baf</code></td><td><code>"Block 1: 51 seeds"</code></td><td><code>3427ce24</code></td><td><strong>12 / 32</strong></td><td><strong>37%</strong></td></tr>
+    <tr><td><code>"The Seed Ledger"</code></td><td><code>c4b6d33f</code></td><td><code>"The Seed Ledger."</code></td><td><code>a1810179</code></td><td><strong>16 / 32</strong></td><td><strong>50%</strong></td></tr>
+  </tbody>
+</table>
+<div class="callout"><strong>Average Avalanche:</strong> 14.5 / 32 bits flipped (<strong>45.3%</strong>) across single-character mutations, closely matching the theoretical 50% cryptographic avalanche target.</div>
+
+<div class="page-break"></div>
+
+<h2>6. Test Cases &amp; Verification Screenshots</h2>
+<p>Every test case below was executed directly against <code>seed_ledger.exe</code> compiled with <code>g++ -Wall -Wextra</code> (0 errors, 0 warnings).</p>
+
+<div class="figure-box">
+  <div class="figure-caption">TC-01: MASH-32 Avalanche Demonstration (Option 7)</div>
+  <p class="figure-desc">Changing one character from <code>"TRANSFER 42"</code> to <code>"TRANSFER 43"</code> flips 15 out of 32 bits (46%).</p>
+  <img src="screenshots/tc01_avalanche.png" alt="TC-01 Avalanche Demo">
+</div>
+
+<div class="figure-box">
+  <div class="figure-caption">TC-02: Valid Chain Mining, Time-Locked Harvest Twist &amp; Verification (Options 3 &amp; 5)</div>
+  <p class="figure-desc"><code>TX-5</code> (fee 5, harvest Block 3) remained locked in the Mempool during Block 2 mining even though it paid a higher fee than <code>TX-4</code> (fee 2, harvest Block 0). Once Block 3 was mined, <code>TX-5</code> unlocked and confirmed, and all 4 blocks passed full verification.</p>
+  <img src="screenshots/tc02_valid_chain_and_timelock.png" alt="TC-02 Valid Chain and Time-Lock">
+</div>
+
+<div class="figure-box">
+  <div class="figure-caption">TC-03: Chain Explorer, Rejected Transactions &amp; Final Summary Report (Options 4 &amp; 0)</div>
+  <p class="figure-desc">Self-transfer (<code>TX-2</code>) and insufficient-balance trade (<code>TX-3</code>) were rejected and logged with exact reasons; Exit printed complete session statistics and freed all dynamically allocated blocks.</p>
+  <img src="screenshots/tc03_explorer_and_stats.png" alt="TC-03 Explorer and Summary Stats">
+</div>
+
+<div class="page-break"></div>
+
+<div class="figure-box">
+  <div class="figure-caption">TC-04: Tamper Attack 1 — Modifying Genesis Block Message (Block 0)</div>
+  <p class="figure-desc">Appending <code>" [HACKED]"</code> to Block 0's <code>genesisData</code> immediately triggered <code>(a) Hash Mismatch</code> at Block 0.</p>
+  <img src="screenshots/tc04_tamper_genesis.png" alt="TC-04 Tamper Genesis">
+</div>
+
+<div class="figure-box">
+  <div class="figure-caption">TC-05: Tamper Attack 2 — Modifying Transaction Amount in Block 2</div>
+  <p class="figure-desc">Increasing <code>TX-4</code> by +1000 seeds was caught at Block 2 via <code>(d) Merkle Root Mismatch</code>, <code>(e) Invalid Signature</code>, and <code>(f) Negative Balance / Double-Spend</code>.</p>
+  <img src="screenshots/tc05_tamper_amount.png" alt="TC-05 Tamper Amount">
+</div>
+
+<div class="figure-box">
+  <div class="figure-caption">TC-06: Tamper Attack 3 — Forging Transaction Digital Signature in Block 2</div>
+  <p class="figure-desc">Replacing <code>TX-4</code>'s Mini-RSA signature with <code>99999</code> was caught at Block 2 via <code>(d) Merkle Root Mismatch</code> and <code>(e) Invalid Signature</code>.</p>
+  <img src="screenshots/tc06_tamper_signature.png" alt="TC-06 Tamper Signature">
+</div>
+
+<div class="page-break"></div>
+
+<div class="figure-box">
+  <div class="figure-caption">TC-07: Tamper Attack 4 — Breaking Previous-Hash Link on Block 2</div>
+  <p class="figure-desc">Overwriting Block 2's <code>previousHash</code> with <code>deadbeef</code> triggered both <code>(b) Link Error</code> and <code>(a) Hash Mismatch</code> at Block 2.</p>
+  <img src="screenshots/tc07_tamper_link.png" alt="TC-07 Tamper Previous Hash Link">
+</div>
+
+<div class="figure-box">
+  <div class="figure-caption">TC-08: Tamper Attack 5 — Violating Harvest Time-Lock Rule on Block 2</div>
+  <p class="figure-desc">Setting <code>TX-4</code>'s harvest <code>unlockBlock</code> to Block 12 triggered <code>[Time-Lock Violation]</code> alongside Merkle root and signature failures at Block 2.</p>
+  <img src="screenshots/tc08_tamper_timelock.png" alt="TC-08 Tamper Time-Lock">
+</div>
+
+<div class="figure-box">
+  <div class="figure-caption">TC-09: Instructor Hand-Edited File Tamper Challenge (Save -&gt; Edit Disk File -&gt; Load)</div>
+  <p class="figure-desc">Manually editing <code>amount=15</code> to <code>amount=99</code> inside saved <code>seed_ledger.txt</code> and reloading via Option 9 automatically ran the verifier and pinpointed Block 2 with every broken check.</p>
+  <img src="screenshots/tc09_file_tamper_challenge.png" alt="TC-09 Hand-Edited File Tamper Challenge">
+</div>
+
+<div class="page-break"></div>
+
+<h2>7. Challenges Faced &amp; Solutions</h2>
+<ol>
+  <li><strong>Asymmetric Digital Signatures Without External Libraries:</strong> Implementing real RSA from scratch normally requires big-integer libraries and the Extended Euclidean Algorithm. We designed a clean Mini-RSA scheme with primes <code>p = 251</code> and <code>q = 257</code> (<code>n = 64507</code>, <code>phi = 64000 = 2^9 * 5^3</code>). Any private key not divisible by 2 or 5 is guaranteed coprime to <code>phi</code>, a simple loop finds the modular inverse <code>publicKey</code>, and using <code>unsigned long long</code> inside <code>modPow()</code> eliminates multiplication overflow.</li>
+  <li><strong>Preventing Mempool Double-Spends:</strong> Validating only against <code>wallet.balance</code> allowed a farmer to submit multiple pending trades exceeding their balance before mining. Adding <code>getPendingOutgoing()</code> subtracts all pending outgoing <code>amount + fee</code> from available balance before admitting a new trade.</li>
+  <li><strong>Odd Transaction Counts in Fixed-Array Merkle Trees:</strong> Duplicating the last hash at an odd level could risk an off-by-one array write. Sizing the working arrays to <code>MAX_TX_PER_BLOCK + 1</code> ensures safe odd-count duplication at every level.</li>
+  <li><strong>Crash-Proof Parsing for Hand-Edited Tamper Files:</strong> Editing <code>seed_ledger.txt</code> in Windows Notepad can introduce <code>\r\n</code> line endings or non-numeric characters in tampered fields. Custom <code>readFieldValue()</code>, <code>safeToLongLong()</code>, and <code>parseUnsignedInt()</code> helpers avoid exceptions from <code>stoi()</code> so tampered files always load cleanly and are caught by <code>verifyChain()</code>.</li>
+  <li><strong>Zero Memory Leaks on File Reload &amp; Exit:</strong> Repeatedly loading saved chains would leak heap blocks unless freed first. Calling <code>freeBlockchain(chain)</code> at the beginning of <code>loadLedger()</code> and upon exit ensures every <code>new Block</code> has a matching <code>delete</code>.</li>
+</ol>
+
+<h2>8. Team Member Contribution Table</h2>
+<table>
+  <thead>
+    <tr><th style="width:24%;">Team Member</th><th style="width:11%;">CMS ID</th><th>Modules &amp; Deliverables Completed</th><th style="width:12%;">Share</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Syed Muhammad Aliyan Ali</strong></td>
+      <td><code>585981</code></td>
+      <td>Chain theme &amp; user workflow, core <code>struct</code> design (<code>types.h</code>), interactive console menu &amp; input validation (<code>main.cpp</code>), Chain Explorer views (<code>storage.cpp</code>), README &amp; User Manual.</td>
+      <td><strong>33.3%</strong></td>
+    </tr>
+    <tr>
+      <td><strong>Affan Akbar</strong></td>
+      <td><code>592135</code></td>
+      <td>Custom <strong>MASH-32</strong> hash design &amp; CMS constant mixing, Avalanche demo, Mini-RSA key pair &amp; sign/verify, pairwise Merkle root (<code>crypto.h/.cpp</code>), Genesis block identity, Report architecture &amp; hash sections.</td>
+      <td><strong>33.3%</strong></td>
+    </tr>
+    <tr>
+      <td><strong>Muhammad Yahya Shahzad</strong></td>
+      <td><code>604750</code></td>
+      <td>Mempool validation &amp; highest-fee selection, <strong>Time-Locked Until Harvest</strong> twist, Proof-of-Work mining, full pointer verifier <code>(a)–(f)</code>, Tamper Demo (<code>chain.h/.cpp</code>), file persistence (<code>saveLedger</code>/<code>loadLedger</code>), test suite &amp; live demo guide.</td>
+      <td><strong>33.3%</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+</body>
+</html>
